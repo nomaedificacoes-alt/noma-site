@@ -1,0 +1,22 @@
+FOTOS DO SITE — envie para esta pasta (img) com exatamente estes nomes.
+Formato .jpg, de preferência com até 300 KB cada (no celular: 'reduzir tamanho' ou use squoosh.app).
+Enquanto a foto não existir, o site mostra o fundo bege com o nome da foto.
+
+site-maria-julia.jpg                          Foto · Maria Júlia
+site-alan.jpg                                 Foto · Alan
+site-isadora.jpg                              Foto · Isadora
+site-principal-da-obra-01.jpg                 Foto principal da obra 01
+site-do-terreno-ou-imagem-do-projeto.jpg      Foto do terreno ou imagem do projeto
+obra-principal-da-obra.jpg                    Foto principal da obra
+obra-planta-ou-croqui-do-projeto.jpg          Planta ou croqui do projeto
+obra-da-etapa-01.jpg                          Foto da etapa
+obra-da-etapa-02.jpg                          Foto da etapa
+obra-da-etapa-03.jpg                          Foto da etapa
+obra-da-etapa-04.jpg                          Foto da etapa
+obra-da-etapa-05.jpg                          Foto da etapa
+obra-da-etapa-06.jpg                          Foto da etapa
+obra-da-etapa-07.jpg                          Foto da etapa
+obra-do-canteiro.jpg                          Foto do canteiro
+obra-detalhe-da-obra.jpg                      Detalhe da obra
+obra-equipe-no-canteiro.jpg                   Equipe no canteiro
+obra-material.jpg                             Material
