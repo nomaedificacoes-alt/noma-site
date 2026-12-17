@@ -1,0 +1,1493 @@
+backend:
+  name: github
+  repo: nomaedificacoes-alt/noma-site
+  branch: main
+locale: pt
+media_folder: img
+public_folder: /img
+collections:
+- name: configuracoes
+  label: Site da Noma
+  files:
+  - name: dados
+    label: 1. Dados do site (WhatsApp, e-mail, etapa e fotos)
+    file: data/site.json
+    format: json
+    fields:
+    - label: WhatsApp (DDD + número, só números)
+      name: whatsapp
+      widget: string
+      required: false
+      hint: 'Ex.: 48999999999'
+    - label: E-mail
+      name: email
+      widget: string
+      required: false
+    - label: Horário de atendimento
+      name: horario
+      widget: string
+      required: false
+      hint: 'Ex.: Seg a sex, 8h às 18h'
+    - label: Bairro
+      name: bairro
+      widget: string
+      required: false
+    - label: Cidade
+      name: cidade
+      widget: string
+      required: false
+    - label: CNPJ
+      name: cnpj
+      widget: string
+      required: false
+    - label: Ano de fundação
+      name: ano
+      widget: string
+      required: false
+    - label: Nome da obra
+      name: obra_nome
+      widget: string
+      required: false
+    - label: Nome do projeto
+      name: projeto_nome
+      widget: string
+      required: false
+    - label: Etapa atual da Obra 01
+      name: obraEtapa
+      widget: select
+      default: 3
+      value_type: int
+      options:
+      - label: 1 · Conversa
+        value: 1
+      - label: 2 · Visita
+        value: 2
+      - label: 3 · Projeto
+        value: 3
+      - label: 4 · Aprovação
+        value: 4
+      - label: 5 · Orçamento
+        value: 5
+      - label: 6 · Obra
+        value: 6
+      - label: 7 · Chave
+        value: 7
+    - label: Fotos
+      name: fotos
+      widget: object
+      collapsed: false
+      fields:
+      - label: Foto · Maria Júlia (Pessoas)
+        name: site_maria_julia
+        widget: image
+        required: false
+      - label: Foto · Alan (Pessoas)
+        name: site_alan
+        widget: image
+        required: false
+      - label: Foto · Isadora (Pessoas)
+        name: site_isadora
+        widget: image
+        required: false
+      - label: Página inicial · Foto principal da obra 01
+        name: site_principal_da_obra_01
+        widget: image
+        required: false
+      - label: Página inicial · Terreno ou imagem do projeto
+        name: site_do_terreno_ou_imagem_do_projeto
+        widget: image
+        required: false
+      - label: Página da obra · Foto principal
+        name: obra_principal_da_obra
+        widget: image
+        required: false
+      - label: Página da obra · Planta ou croqui
+        name: obra_planta_ou_croqui_do_projeto
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 1
+        name: obra_da_etapa_01
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 2
+        name: obra_da_etapa_02
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 3
+        name: obra_da_etapa_03
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 4
+        name: obra_da_etapa_04
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 5
+        name: obra_da_etapa_05
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 6
+        name: obra_da_etapa_06
+        widget: image
+        required: false
+      - label: Página da obra · Foto da etapa 7
+        name: obra_da_etapa_07
+        widget: image
+        required: false
+      - label: Página da obra · Canteiro
+        name: obra_do_canteiro
+        widget: image
+        required: false
+      - label: Página da obra · Detalhe
+        name: obra_detalhe_da_obra
+        widget: image
+        required: false
+      - label: Página da obra · Equipe no canteiro
+        name: obra_equipe_no_canteiro
+        widget: image
+        required: false
+      - label: Página da obra · Material
+        name: obra_material
+        widget: image
+        required: false
+  - name: textos
+    label: 2. Textos das páginas
+    file: data/textos.json
+    format: json
+    fields:
+    - label: PÁGINA INICIAL · Menu e topo do site
+      name: i_topo
+      widget: object
+      collapsed: true
+      fields:
+      - label: NOMA
+        name: t001
+        widget: string
+        required: false
+      - label: PROJETOS E EDIFICAÇÕES
+        name: t002
+        widget: string
+        required: false
+      - label: A Noma
+        name: t003
+        widget: string
+        required: false
+      - label: Pessoas
+        name: t004
+        widget: string
+        required: false
+      - label: Serviços
+        name: t005
+        widget: string
+        required: false
+      - label: Obras
+        name: t006
+        widget: string
+        required: false
+      - label: Execução
+        name: t007
+        widget: string
+        required: false
+      - label: PEDIR ORÇAMENTO
+        name: t008
+        widget: string
+        required: false
+      - label: MENU
+        name: t009
+        widget: string
+        required: false
+      - label: A Noma
+        name: t010
+        widget: string
+        required: false
+      - label: Pessoas
+        name: t011
+        widget: string
+        required: false
+      - label: Serviços
+        name: t012
+        widget: string
+        required: false
+      - label: Obras
+        name: t013
+        widget: string
+        required: false
+      - label: Execução
+        name: t014
+        widget: string
+        required: false
+      - label: Contato
+        name: t015
+        widget: string
+        required: false
+      - label: PEDIR ORÇAMENTO →
+        name: t016
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Início (topo da página)
+      name: i_inicio
+      widget: object
+      collapsed: true
+      fields:
+      - label: Projetos e Edificações
+        name: t001
+        widget: string
+        required: false
+      - label: Portfólio | 2026
+        name: t002
+        widget: string
+        required: false
+      - label: Da planta
+        name: t003
+        widget: string
+        required: false
+      - label: à chave
+        name: t004
+        widget: string
+        required: false
+      - label: Projeto, aprovação e obra com a mesma equipe. Uma empresa nova, fei…
+        name: t005
+        widget: text
+        required: false
+      - label: PEDIR ORÇAMENTO
+        name: t006
+        widget: string
+        required: false
+      - label: Ver as obras
+        name: t007
+        widget: string
+        required: false
+      - label: Papel vegetal · estudo 01
+        name: t008
+        widget: string
+        required: false
+      - label: Toda casa começa com um terreno vazio e com a vida de quem vai mora…
+        name: t009
+        widget: text
+        required: false
+      - label: Projeto · Aprovação · Obra
+        name: t010
+        widget: string
+        required: false
+      - label: Grande Florianópolis - SC
+        name: t011
+        widget: string
+        required: false
+      - label: Role ↓
+        name: t012
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · A Noma
+      name: i_noma
+      widget: object
+      collapsed: true
+      fields:
+      - label: A Noma
+        name: t001
+        widget: string
+        required: false
+      - label: A Noma é nova.
+        name: t002
+        widget: string
+        required: false
+      - label: O jeito de construir, não.
+        name: t003
+        widget: string
+        required: false
+      - label: Estudo do símbolo
+        name: t004
+        widget: string
+        required: false
+      - label: Esc. 1:1
+        name: t005
+        widget: string
+        required: false
+      - label: Duas folhas de um portão que se abrem e desenham o
+        name: t006
+        widget: string
+        required: false
+      - label: n
+        name: t007
+        widget: string
+        required: false
+      - label: de Noma. Um quadrado, dois arcos, a mesma medida.
+        name: t008
+        widget: string
+        required: false
+      - label: Maria Júlia, Alan e Isadora cresceram em famílias que trabalham com…
+        name: t009
+        widget: text
+        required: false
+      - label: 'Hoje os três são técnicos em edificações: Maria Júlia e Alan estuda…'
+        name: t010
+        widget: text
+        required: false
+      - label: 'A Noma junta projeto e obra numa só equipe: quem desenha a casa aco…'
+        name: t011
+        widget: text
+        required: false
+      - label: Proporção
+        name: t012
+        widget: string
+        required: false
+      - label: Cada decisão de projeto tem medida e motivo.
+        name: t013
+        widget: string
+        required: false
+      - label: Precisão
+        name: t014
+        widget: string
+        required: false
+      - label: Orçamento, cronograma e obra conferidos item por item.
+        name: t015
+        widget: string
+        required: false
+      - label: Proximidade
+        name: t016
+        widget: string
+        required: false
+      - label: Você fala com quem desenha e com quem constrói.
+        name: t017
+        widget: string
+        required: false
+      - label: Anos 2000
+        name: t018
+        widget: string
+        required: false
+      - label: As famílias começam na construção civil.
+        name: t019
+        widget: string
+        required: false
+      - label: '[ano]'
+        name: t020
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Formação técnica em Edificações.
+        name: t021
+        widget: string
+        required: false
+      - label: '[ano]'
+        name: t022
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Nasce a Noma Projetos e Edificações.
+        name: t023
+        widget: string
+        required: false
+      - label: Jul 2027
+        name: t024
+        widget: string
+        required: false
+      - label: Entrega prevista da primeira obra.
+        name: t025
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Pessoas
+      name: i_pessoas
+      widget: object
+      collapsed: true
+      fields:
+      - label: Pessoas
+        name: t001
+        widget: string
+        required: false
+      - label: Gente antes
+        name: t002
+        widget: string
+        required: false
+      - label: de parede.
+        name: t003
+        widget: string
+        required: false
+      - label: 'Três pessoas, uma forma de trabalhar: pensar o espaço, cuidar da té…'
+        name: t004
+        widget: text
+        required: false
+      - label: Foto · Maria Júlia
+        name: t005
+        widget: string
+        required: false
+      - label: 01 — MARIA JÚLIA MINETTO COUTO
+        name: t006
+        widget: string
+        required: false
+      - label: Sócia-fundadora
+        name: t007
+        widget: string
+        required: false
+      - label: Maria Júlia
+        name: t008
+        widget: string
+        required: false
+      - label: Técnica em Edificações · estudante de Engenharia Civil · [função na…
+        name: t009
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: “[Uma frase sua sobre construir.]”
+        name: t010
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto · Alan
+        name: t011
+        widget: string
+        required: false
+      - label: 02 — ALAN DE PAULA CREPALDI
+        name: t012
+        widget: string
+        required: false
+      - label: Sócio-fundador
+        name: t013
+        widget: string
+        required: false
+      - label: Alan
+        name: t014
+        widget: string
+        required: false
+      - label: Técnico em Edificações · estudante de Engenharia Civil · [função na…
+        name: t015
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: “[Uma frase sua sobre construir.]”
+        name: t016
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto · Isadora
+        name: t017
+        widget: string
+        required: false
+      - label: Isadora
+        name: t018
+        widget: string
+        required: false
+      - label: 03 · Sócia
+        name: t019
+        widget: string
+        required: false
+      - label: Sócia · Parceria em Arquitetura
+        name: t020
+        widget: string
+        required: false
+      - label: Isadora Sofia de Paula Crepaldi responde pela parceria em arquitetu…
+        name: t021
+        widget: text
+        required: false
+      - label: Técnica em Edificações · cursando Arquitetura e Urbanismo · [o que …
+        name: t022
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Responsabilidade técnica
+        name: t023
+        widget: string
+        required: false
+      - label: Alan de Paula Crepaldi · CRT nº [ ]
+        name: t024
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Isadora de Paula Crepaldi · CRT nº [ ]
+        name: t025
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: CNPJ [número]
+        name: t026
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+    - label: PÁGINA INICIAL · Serviços
+      name: i_servicos
+      widget: object
+      collapsed: true
+      fields:
+      - label: Serviços
+        name: t001
+        widget: string
+        required: false
+      - label: Contrate a etapa
+        name: t002
+        widget: string
+        required: false
+      - label: que precisa.
+        name: t003
+        widget: string
+        required: false
+      - label: Só o projeto, só a obra ou o caminho inteiro. Nosso foco é construç…
+        name: t004
+        widget: text
+        required: false
+      - label: Projeto
+        name: t005
+        widget: string
+        required: false
+      - label: Para quem quer o projeto completo e aprovado, com ou sem a nossa obra.
+        name: t006
+        widget: string
+        required: false
+      - label: Planta, cortes e fachadas
+        name: t007
+        widget: string
+        required: false
+      - label: Detalhamento para a obra
+        name: t008
+        widget: string
+        required: false
+      - label: Aprovação na prefeitura e alvará
+        name: t009
+        widget: string
+        required: false
+      - label: Execução
+        name: t010
+        widget: string
+        required: false
+      - label: Para quem já tem o projeto aprovado e quer uma obra organizada.
+        name: t011
+        widget: string
+        required: false
+      - label: Orçamento item por item
+        name: t012
+        widget: string
+        required: false
+      - label: Cronograma e compras acompanhados
+        name: t013
+        widget: string
+        required: false
+      - label: Relatório em cada etapa
+        name: t014
+        widget: string
+        required: false
+      - label: MAIS COMPLETO
+        name: t015
+        widget: string
+        required: false
+      - label: Da planta à chave
+        name: t016
+        widget: string
+        required: false
+      - label: 'Tudo com a Noma: do primeiro traço à entrega da chave, com um só re…'
+        name: t017
+        widget: text
+        required: false
+      - label: Projeto, aprovação e obra
+        name: t018
+        widget: string
+        required: false
+      - label: Um só orçamento
+        name: t019
+        widget: string
+        required: false
+      - label: Vistoria e entrega da casa
+        name: t020
+        widget: string
+        required: false
+      - label: Como trabalhamos
+        name: t021
+        widget: string
+        required: false
+      - label: 7 etapas · cada uma com começo, meio e fim
+        name: t022
+        widget: string
+        required: false
+      - label: Conversa
+        name: t023
+        widget: string
+        required: false
+      - label: família, terreno e orçamento
+        name: t024
+        widget: string
+        required: false
+      - label: Visita
+        name: t025
+        widget: string
+        required: false
+      - label: levantamento do terreno
+        name: t026
+        widget: string
+        required: false
+      - label: Projeto
+        name: t027
+        widget: string
+        required: false
+      - label: estudo, ajustes e projeto completo
+        name: t028
+        widget: string
+        required: false
+      - label: Aprovação
+        name: t029
+        widget: string
+        required: false
+      - label: prefeitura e alvará
+        name: t030
+        widget: string
+        required: false
+      - label: Orçamento
+        name: t031
+        widget: string
+        required: false
+      - label: item por item
+        name: t032
+        widget: string
+        required: false
+      - label: Obra
+        name: t033
+        widget: string
+        required: false
+      - label: execução com relatório
+        name: t034
+        widget: string
+        required: false
+      - label: Chave
+        name: t035
+        widget: string
+        required: false
+      - label: vistoria e entrega
+        name: t036
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Obras
+      name: i_obras
+      widget: object
+      collapsed: true
+      fields:
+      - label: Obras
+        name: t001
+        widget: string
+        required: false
+      - label: O começo de
+        name: t002
+        widget: string
+        required: false
+      - label: um portfólio.
+        name: t003
+        widget: string
+        required: false
+      - label: 02 obras
+        name: t004
+        widget: string
+        required: false
+      - label: 01 em andamento · 01 em breve
+        name: t005
+        widget: string
+        required: false
+      - label: Foto principal da obra 01
+        name: t006
+        widget: string
+        required: false
+      - label: OBRA 01 · EM ANDAMENTO
+        name: t007
+        widget: string
+        required: false
+      - label: '[Bairro], [Cidade] — SC'
+        name: t008
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[Nome da obra]'
+        name: t009
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[Descrição curta: o tipo de casa, para quem é e o que ela tem de es…'
+        name: t010
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Etapa atual
+        name: t011
+        widget: string
+        required: false
+      - label: '[Etapa, ex.: estrutura]'
+        name: t012
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Entrega prevista
+        name: t013
+        widget: string
+        required: false
+      - label: Julho de 2027
+        name: t014
+        widget: string
+        required: false
+      - label: Área
+        name: t015
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t016
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Terreno
+        name: t017
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t018
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Pavimentos
+        name: t019
+        widget: string
+        required: false
+      - label: Acompanhar esta obra →
+        name: t020
+        widget: string
+        required: false
+      - label: Obra 02 · Em breve
+        name: t021
+        widget: string
+        required: false
+      - label: '[Bairro], [Cidade] — SC'
+        name: t022
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[Nome do projeto]'
+        name: t023
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: O terreno já é nosso ponto de partida. [Descrição curta do que vai …
+        name: t024
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Terreno
+        name: t025
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t026
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Casa
+        name: t027
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t028
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Início
+        name: t029
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t030
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto do terreno ou imagem do projeto
+        name: t031
+        widget: string
+        required: false
+      - label: Obra 03
+        name: t032
+        widget: string
+        required: false
+      - label: O próximo terreno pode ser o seu.
+        name: t033
+        widget: string
+        required: false
+      - label: Conversar →
+        name: t034
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Execução
+      name: i_execucao
+      widget: object
+      collapsed: true
+      fields:
+      - label: Noma Execução
+        name: t001
+        widget: string
+        required: false
+      - label: A obra, com a
+        name: t002
+        widget: string
+        required: false
+      - label: mesma assinatura.
+        name: t003
+        widget: string
+        required: false
+      - label: 'A Noma Execução é a frente de obra da Noma: a equipe que leva o pro…'
+        name: t004
+        widget: text
+        required: false
+      - label: Equipe própria
+        name: t005
+        widget: string
+        required: false
+      - label: Três profissionais da Noma no canteiro, todos os dias.
+        name: t006
+        widget: string
+        required: false
+      - label: Canteiro organizado
+        name: t007
+        widget: string
+        required: false
+      - label: Compras, cronograma e limpeza acompanhados de perto.
+        name: t008
+        widget: string
+        required: false
+      - label: Relatório por etapa
+        name: t009
+        widget: string
+        required: false
+      - label: Fotos e o que foi feito, enviado a você a cada fase.
+        name: t010
+        widget: string
+        required: false
+      - label: NOMA
+        name: t011
+        widget: string
+        required: false
+      - label: EXECUÇÃO
+        name: t012
+        widget: string
+        required: false
+      - label: A assinatura da frente de obra
+        name: t013
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Dúvidas (FAQ)
+      name: i_duvidas
+      widget: object
+      collapsed: true
+      fields:
+      - label: FAQ
+        name: t001
+        widget: string
+        required: false
+      - label: Dúvidas
+        name: t002
+        widget: string
+        required: false
+      - label: Perguntas
+        name: t003
+        widget: string
+        required: false
+      - label: frequentes
+        name: t004
+        widget: string
+        required: false
+      - label: Posso contratar só o projeto?
+        name: t005
+        widget: string
+        required: false
+      - label: Sim. Você pode contratar só o projeto, só a obra ou o caminho intei…
+        name: t006
+        widget: text
+        required: false
+      - label: Vocês cuidam da aprovação na prefeitura?
+        name: t007
+        widget: string
+        required: false
+      - label: Sim. Encaminhamos o projeto para aprovação e acompanhamos até a emi…
+        name: t008
+        widget: text
+        required: false
+      - label: Quem é o responsável técnico?
+        name: t009
+        widget: string
+        required: false
+      - label: Cada projeto e cada obra têm um profissional habilitado como respon…
+        name: t010
+        widget: text
+        required: false
+      - label: Como acompanho a obra?
+        name: t011
+        widget: string
+        required: false
+      - label: Você recebe um relatório em cada etapa, com fotos e o que foi feito…
+        name: t012
+        widget: text
+        required: false
+      - label: Quanto tempo leva uma obra?
+        name: t013
+        widget: string
+        required: false
+      - label: Depende do tamanho e do padrão da casa. Uma casa de [N] m² leva em …
+        name: t014
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Vocês fazem reformas?
+        name: t015
+        widget: string
+        required: false
+      - label: Atendemos sob consulta. Nosso foco é construção nova.
+        name: t016
+        widget: string
+        required: false
+      - label: Quais cidades vocês atendem?
+        name: t017
+        widget: string
+        required: false
+      - label: 'Grande Florianópolis: Governador Celso Ramos, Biguaçu, Florianópoli…'
+        name: t018
+        widget: text
+        required: false
+    - label: PÁGINA INICIAL · Contato
+      name: i_contato
+      widget: object
+      collapsed: true
+      fields:
+      - label: Contato
+        name: t001
+        widget: string
+        required: false
+      - label: Vamos desenhar a sua casa?
+        name: t002
+        widget: string
+        required: false
+      - label: Conte sobre o terreno e o que você imagina. A mensagem abre direto …
+        name: t003
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: (48) [seu WhatsApp]
+        name: t004
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[seu e-mail]'
+        name: t005
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '@noma.edificacoes'
+        name: t006
+        widget: string
+        required: false
+      - label: Segunda a sexta · [horário]
+        name: t007
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Receber o guia dos 7 passos para construir →
+        name: t008
+        widget: string
+        required: false
+      - label: Pedido de orçamento
+        name: t009
+        widget: string
+        required: false
+      - label: Seu nome
+        name: t010
+        widget: string
+        required: false
+      - label: Seu WhatsApp
+        name: t011
+        widget: string
+        required: false
+      - label: Cidade do terreno
+        name: t012
+        widget: string
+        required: false
+      - label: O que você precisa
+        name: t013
+        widget: string
+        required: false
+      - label: Conte sobre a casa
+        name: t014
+        widget: string
+        required: false
+      - label: Concordo em ser contatado pela Noma e li a
+        name: t015
+        widget: string
+        required: false
+      - label: Política de Privacidade
+        name: t016
+        widget: string
+        required: false
+      - label: ENVIAR PELO WHATSAPP
+        name: t017
+        widget: string
+        required: false
+      - label: ENVIAR PELO WHATSAPP
+        name: t018
+        widget: string
+        required: false
+    - label: PÁGINA INICIAL · Rodapé
+      name: i_rodape
+      widget: object
+      collapsed: true
+      fields:
+      - label: NOMA
+        name: t001
+        widget: string
+        required: false
+      - label: PROJETOS E EDIFICAÇÕES
+        name: t002
+        widget: string
+        required: false
+      - label: Proporção e precisão, do primeiro traço à entrega da chave.
+        name: t003
+        widget: string
+        required: false
+      - label: PEDIR ORÇAMENTO →
+        name: t004
+        widget: string
+        required: false
+      - label: Navegue
+        name: t005
+        widget: string
+        required: false
+      - label: A Noma
+        name: t006
+        widget: string
+        required: false
+      - label: Pessoas
+        name: t007
+        widget: string
+        required: false
+      - label: Serviços
+        name: t008
+        widget: string
+        required: false
+      - label: Obras
+        name: t009
+        widget: string
+        required: false
+      - label: Execução
+        name: t010
+        widget: string
+        required: false
+      - label: Contato
+        name: t011
+        widget: string
+        required: false
+      - label: Contato
+        name: t012
+        widget: string
+        required: false
+      - label: (48) [seu WhatsApp]
+        name: t013
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[seu e-mail]'
+        name: t014
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '@noma.edificacoes'
+        name: t015
+        widget: string
+        required: false
+      - label: Segunda a sexta · [horário]
+        name: t016
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Atendemos
+        name: t017
+        widget: string
+        required: false
+      - label: Grande Florianópolis - SC
+        name: t018
+        widget: string
+        required: false
+      - label: Governador Celso Ramos
+        name: t019
+        widget: string
+        required: false
+      - label: Biguaçu
+        name: t020
+        widget: string
+        required: false
+      - label: Florianópolis
+        name: t021
+        widget: string
+        required: false
+      - label: São José
+        name: t022
+        widget: string
+        required: false
+      - label: Palhoça
+        name: t023
+        widget: string
+        required: false
+      - label: NOMA
+        name: t024
+        widget: string
+        required: false
+      - label: © 2026 Noma Projetos e Edificações · CNPJ [número]
+        name: t025
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: POLÍTICA DE PRIVACIDADE
+        name: t026
+        widget: string
+        required: false
+      - label: TERMOS DE USO
+        name: t027
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Menu e topo do site
+      name: o_topo
+      widget: object
+      collapsed: true
+      fields:
+      - label: NOMA
+        name: t001
+        widget: string
+        required: false
+      - label: PROJETOS E EDIFICAÇÕES
+        name: t002
+        widget: string
+        required: false
+      - label: ← TODAS AS OBRAS
+        name: t003
+        widget: string
+        required: false
+      - label: PEDIR ORÇAMENTO →
+        name: t004
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Seção 1 · [Nome da obra]
+      name: o_s1
+      widget: object
+      collapsed: true
+      fields:
+      - label: Obras / Obra 01
+        name: t001
+        widget: string
+        required: false
+      - label: '[Bairro], [Cidade] — SC'
+        name: t002
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: OBRA 01 · EM ANDAMENTO
+        name: t003
+        widget: string
+        required: false
+      - label: '[Nome da obra]'
+        name: t004
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[Descrição curta: o tipo de casa, para quem é e o que ela tem de es…'
+        name: t005
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto principal da obra
+        name: t006
+        widget: string
+        required: false
+      - label: Andamento
+        name: t007
+        widget: string
+        required: false
+      - label: Etapa
+        name: t008
+        widget: string
+        required: false
+      - label: de 7
+        name: t009
+        widget: string
+        required: false
+      - label: Entrega prevista
+        name: t010
+        widget: string
+        required: false
+      - label: Julho de 2027
+        name: t011
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Seção 2 · A obra em números.
+      name: o_s2
+      widget: object
+      collapsed: true
+      fields:
+      - label: Ficha técnica
+        name: t001
+        widget: string
+        required: false
+      - label: A obra
+        name: t002
+        widget: string
+        required: false
+      - label: em números.
+        name: t003
+        widget: string
+        required: false
+      - label: Os dados entram aqui conforme a obra avança. Nada é estimado.
+        name: t004
+        widget: string
+        required: false
+      - label: Área construída
+        name: t005
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t006
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Terreno
+        name: t007
+        widget: string
+        required: false
+      - label: '[ ] m²'
+        name: t008
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Pavimentos
+        name: t009
+        widget: string
+        required: false
+      - label: Serviço
+        name: t010
+        widget: string
+        required: false
+      - label: '[Da planta à chave]'
+        name: t011
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Início da obra
+        name: t012
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t013
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Responsável técnico
+        name: t014
+        widget: string
+        required: false
+      - label: '[Nome] · CFT/CRT [nº]'
+        name: t015
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+    - label: PÁGINA DA OBRA · Seção 3
+      name: o_s3
+      widget: object
+      collapsed: true
+      fields:
+      - label: O projeto
+        name: t001
+        widget: string
+        required: false
+      - label: O pedido
+        name: t002
+        widget: string
+        required: false
+      - label: '[O que a casa precisava ter: quem vai morar, a rotina, o terreno e …'
+        name: t003
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: As decisões
+        name: t004
+        widget: string
+        required: false
+      - label: '[Implantação no terreno, distribuição dos ambientes, materiais e co…'
+        name: t005
+        widget: text
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Planta ou croqui do projeto
+        name: t006
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Seção 4 · Etapa por etapa.
+      name: o_s4
+      widget: object
+      collapsed: true
+      fields:
+      - label: Diário da obra
+        name: t001
+        widget: string
+        required: false
+      - label: Etapa por etapa.
+        name: t002
+        widget: string
+        required: false
+      - label: A cada fase concluída, uma foto e uma data. É o mesmo relatório que…
+        name: t003
+        widget: text
+        required: false
+      - label: Conversa
+        name: t004
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t005
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t006
+        widget: string
+        required: false
+      - label: Visita
+        name: t007
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t008
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t009
+        widget: string
+        required: false
+      - label: Projeto
+        name: t010
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t011
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t012
+        widget: string
+        required: false
+      - label: Aprovação
+        name: t013
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t014
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t015
+        widget: string
+        required: false
+      - label: Orçamento
+        name: t016
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t017
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t018
+        widget: string
+        required: false
+      - label: Obra
+        name: t019
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t020
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t021
+        widget: string
+        required: false
+      - label: Chave
+        name: t022
+        widget: string
+        required: false
+      - label: '[mês/ano]'
+        name: t023
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Foto da etapa
+        name: t024
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Seção 5
+      name: o_s5
+      widget: object
+      collapsed: true
+      fields:
+      - label: Galeria
+        name: t001
+        widget: string
+        required: false
+      - label: Foto do canteiro
+        name: t002
+        widget: string
+        required: false
+      - label: Detalhe da obra
+        name: t003
+        widget: string
+        required: false
+      - label: Equipe no canteiro
+        name: t004
+        widget: string
+        required: false
+      - label: Material
+        name: t005
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Seção 6 · Quer uma obra acompanhada assim?
+      name: o_s6
+      widget: object
+      collapsed: true
+      fields:
+      - label: Próximos passos
+        name: t001
+        widget: string
+        required: false
+      - label: Quer uma obra acompanhada assim?
+        name: t002
+        widget: string
+        required: false
+      - label: CONVERSAR PELO WHATSAPP →
+        name: t003
+        widget: string
+        required: false
+      - label: Obra 02 · Em breve
+        name: t004
+        widget: string
+        required: false
+      - label: '[Nome do projeto]'
+        name: t005
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: '[Bairro], [Cidade]. O terreno já é o ponto de partida.'
+        name: t006
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Ver no site →
+        name: t007
+        widget: string
+        required: false
+    - label: PÁGINA DA OBRA · Rodapé
+      name: o_rodape
+      widget: object
+      collapsed: true
+      fields:
+      - label: Noma Projetos e Edificações · CNPJ [número]
+        name: t001
+        widget: string
+        required: false
+        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+      - label: Grande Florianópolis · SC
+        name: t002
+        widget: string
+        required: false

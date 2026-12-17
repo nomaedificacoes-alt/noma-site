@@ -10,7 +10,8 @@ const NOMA = {
 };
 
 /* ---------- daqui para baixo não precisa mexer ---------- */
-(function () {
+function nomaStart(cfg) {
+  Object.assign(NOMA, { whatsapp: cfg.whatsapp, obraEtapa: cfg.obraEtapa });
   const num = String(NOMA.whatsapp || '').replace(/\D/g, '').replace(/^55/, '');
   const base = num ? 'https://wa.me/55' + num : '#contato';
   const wa = (texto) => (num ? base + '?text=' + encodeURIComponent(texto) : '#contato');
@@ -72,4 +73,37 @@ const NOMA = {
   });
   document.querySelectorAll('[role="img"][aria-label*="etapa"]').forEach((el) =>
     el.setAttribute('aria-label', el.getAttribute('aria-label').replace(/\d+ de 7/, etapa + ' de 7')));
+
+  // ---- textos e fotos vindos do painel (admin) ----
+  const trocas = {
+    '(48) [seu WhatsApp]': cfg.whatsapp_exibir || (num ? '(' + num.slice(0, 2) + ') ' + num.slice(2) : ''),
+    '[seu e-mail]': cfg.email, '[horário]': cfg.horario, '[Bairro]': cfg.bairro, '[Cidade]': cfg.cidade,
+    '[número]': cfg.cnpj, '[ano]': cfg.ano, '[Nome da obra]': cfg.obra_nome, '[Nome do projeto]': cfg.projeto_nome,
+  };
+  const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let n; while ((n = w.nextNode())) {
+    let t = n.nodeValue;
+    for (const k in trocas) if (trocas[k] && t.includes(k)) t = t.split(k).join(trocas[k]);
+    if (t !== n.nodeValue) n.nodeValue = t;
+  }
+}
+
+(function () {
+  const fotos = {};
+  const carregaFotos = (cfg) => document.querySelectorAll('img[data-foto]').forEach((img) => {
+    const nome = img.dataset.foto;
+    img.src = (cfg.fotos && cfg.fotos[nome.replace(/-/g, '_')]) || 'img/' + nome + '.jpg';
+  });
+  const aplicaTextos = (tx) => document.querySelectorAll('[data-t]').forEach((el) => {
+    const [sec, k] = el.dataset.t.split('.');
+    const v = tx && tx[sec] && tx[sec][k];
+    if (typeof v !== 'string' || !v.trim()) return;
+    const atual = el.textContent;
+    const ini = atual.slice(0, atual.length - atual.trimStart().length);
+    const fim = atual.slice(atual.trimEnd().length);
+    el.textContent = ini + v.trim() + fim;
+  });
+  const iniciar = (cfg, tx) => { cfg = cfg || {}; cfg.whatsapp = cfg.whatsapp || NOMA.whatsapp; cfg.obraEtapa = cfg.obraEtapa || NOMA.obraEtapa; carregaFotos(cfg); aplicaTextos(tx); nomaStart(cfg); };
+  const le = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
+  Promise.all([le('data/site.json'), le('data/textos.json')]).then(([c, t]) => iniciar(c, t));
 })();
