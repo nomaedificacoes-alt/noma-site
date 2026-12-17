@@ -82,9 +82,21 @@
   "t021": "Isadora Sofia de Paula Crepaldi responde pela parceria em arquitetura: pensa os espaços junto com a gente desde o primeiro estudo.",
   "t022": "Técnica em Edificações · cursando Arquitetura e Urbanismo · [o que cuida nos projetos da Noma]",
   "t023": "Responsabilidade técnica",
-  "t024": "Alan de Paula Crepaldi · CRT nº [ ]",
-  "t025": "Isadora de Paula Crepaldi · CRT nº [ ]",
-  "t026": "CNPJ [número]"
+  "t026": "CNPJ [número]",
+  "responsaveis": [
+   {
+    "nome": "Maria Júlia Minetto Couto",
+    "crt": ""
+   },
+   {
+    "nome": "Alan de Paula Crepaldi",
+    "crt": ""
+   },
+   {
+    "nome": "Isadora de Paula Crepaldi",
+    "crt": ""
+   }
+  ]
  },
  "i_servicos": {
   "t001": "Serviços",

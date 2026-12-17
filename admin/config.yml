@@ -361,7 +361,7 @@ collections:
         name: t020
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ano] pelo ano aqui mesmo. Ex.: 2024'
       - label: Formação técnica em Edificações.
         name: t021
         widget: string
@@ -370,7 +370,7 @@ collections:
         name: t022
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ano] pelo ano aqui mesmo. Ex.: 2024'
       - label: Nasce a Noma Projetos e Edificações.
         name: t023
         widget: string
@@ -408,6 +408,7 @@ collections:
         name: t005
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Foto · Maria Júlia (Pessoas)". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: 01 — MARIA JÚLIA MINETTO COUTO
         name: t006
         widget: string
@@ -424,16 +425,17 @@ collections:
         name: t009
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: “[Uma frase sua sobre construir.]”
         name: t010
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Foto · Alan
         name: t011
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Foto · Alan (Pessoas)". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: 02 — ALAN DE PAULA CREPALDI
         name: t012
         widget: string
@@ -450,16 +452,17 @@ collections:
         name: t015
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: “[Uma frase sua sobre construir.]”
         name: t016
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Foto · Isadora
         name: t017
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Foto · Isadora (Pessoas)". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Isadora
         name: t018
         widget: string
@@ -480,26 +483,33 @@ collections:
         name: t022
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
-      - label: Responsabilidade técnica
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
+      - label: Responsabilidade técnica (título da faixa)
         name: t023
         widget: string
         required: false
-      - label: Alan de Paula Crepaldi · CRT nº [ ]
-        name: t024
-        widget: string
+      - label: Responsáveis técnicos (um por linha — use "Adicionar" para incluir mais nomes)
+        label_singular: Responsável técnico
+        name: responsaveis
+        widget: list
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
-      - label: Isadora de Paula Crepaldi · CRT nº [ ]
-        name: t025
-        widget: string
-        required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        collapsed: false
+        summary: '{{fields.nome}}'
+        hint: Cada item vira um nome na faixa "Responsabilidade técnica" da página inicial. Para tirar um nome, use a lixeira do item. Se o CRT nº ficar vazio, o site mostra "CRT nº [ ]" até você preencher.
+        fields:
+        - label: Nome completo
+          name: nome
+          widget: string
+          required: true
+        - label: CRT nº (só o número; deixe vazio se ainda não tiver)
+          name: crt
+          widget: string
+          required: false
       - label: CNPJ [número]
         name: t026
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O [número] é preenchido sozinho com o CNPJ de "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
     - label: PÁGINA INICIAL · Serviços
       name: i_servicos
       widget: object
@@ -678,6 +688,7 @@ collections:
         name: t006
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página inicial · Foto principal da obra 01". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: OBRA 01 · EM ANDAMENTO
         name: t007
         widget: string
@@ -686,17 +697,17 @@ collections:
         name: t008
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[Nome da obra]'
         name: t009
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[Descrição curta: o tipo de casa, para quem é e o que ela tem de es…'
         name: t010
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Etapa atual
         name: t011
         widget: string
@@ -705,7 +716,7 @@ collections:
         name: t012
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Entrega prevista
         name: t013
         widget: string
@@ -722,7 +733,7 @@ collections:
         name: t016
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Terreno
         name: t017
         widget: string
@@ -731,7 +742,7 @@ collections:
         name: t018
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Pavimentos
         name: t019
         widget: string
@@ -748,17 +759,17 @@ collections:
         name: t022
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[Nome do projeto]'
         name: t023
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: O terreno já é nosso ponto de partida. [Descrição curta do que vai …
         name: t024
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Terreno
         name: t025
         widget: string
@@ -767,7 +778,7 @@ collections:
         name: t026
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Casa
         name: t027
         widget: string
@@ -776,7 +787,7 @@ collections:
         name: t028
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Início
         name: t029
         widget: string
@@ -785,11 +796,12 @@ collections:
         name: t030
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto do terreno ou imagem do projeto
         name: t031
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página inicial · Terreno ou imagem do projeto". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Obra 03
         name: t032
         widget: string
@@ -920,7 +932,7 @@ collections:
         name: t014
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Vocês fazem reformas?
         name: t015
         widget: string
@@ -954,17 +966,17 @@ collections:
         name: t003
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: (48) [seu WhatsApp]
         name: t004
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[seu e-mail]'
         name: t005
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '@noma.edificacoes'
         name: t006
         widget: string
@@ -973,7 +985,7 @@ collections:
         name: t007
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: Receber o guia dos 7 passos para construir →
         name: t008
         widget: string
@@ -1075,12 +1087,12 @@ collections:
         name: t013
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[seu e-mail]'
         name: t014
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '@noma.edificacoes'
         name: t015
         widget: string
@@ -1089,7 +1101,7 @@ collections:
         name: t016
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: Atendemos
         name: t017
         widget: string
@@ -1126,7 +1138,7 @@ collections:
         name: t025
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: POLÍTICA DE PRIVACIDADE
         name: t026
         widget: string
@@ -1169,7 +1181,7 @@ collections:
         name: t002
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: OBRA 01 · EM ANDAMENTO
         name: t003
         widget: string
@@ -1178,16 +1190,17 @@ collections:
         name: t004
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[Descrição curta: o tipo de casa, para quem é e o que ela tem de es…'
         name: t005
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Foto principal da obra
         name: t006
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto principal". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Andamento
         name: t007
         widget: string
@@ -1237,7 +1250,7 @@ collections:
         name: t006
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Terreno
         name: t007
         widget: string
@@ -1246,7 +1259,7 @@ collections:
         name: t008
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [ ] pelo número aqui mesmo. Ex.: 180 m²'
       - label: Pavimentos
         name: t009
         widget: string
@@ -1259,7 +1272,7 @@ collections:
         name: t011
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Início da obra
         name: t012
         widget: string
@@ -1268,7 +1281,7 @@ collections:
         name: t013
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Responsável técnico
         name: t014
         widget: string
@@ -1277,7 +1290,7 @@ collections:
         name: t015
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o nome e o número do registro (CRT/CFT), no lugar dos [colchetes].
     - label: PÁGINA DA OBRA · Seção 3
       name: o_s3
       widget: object
@@ -1295,7 +1308,7 @@ collections:
         name: t003
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: As decisões
         name: t004
         widget: string
@@ -1304,11 +1317,12 @@ collections:
         name: t005
         widget: text
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: Escreva aqui mesmo o texto final, no lugar do que está entre [colchetes]. Esse campo não é preenchido automaticamente.
       - label: Planta ou croqui do projeto
         name: t006
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Planta ou croqui". Clique no campo, escolha a imagem do computador e clique em Publicar.'
     - label: PÁGINA DA OBRA · Seção 4 · Etapa por etapa.
       name: o_s4
       widget: object
@@ -1334,11 +1348,12 @@ collections:
         name: t005
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t006
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 1". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Visita
         name: t007
         widget: string
@@ -1347,11 +1362,12 @@ collections:
         name: t008
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t009
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 2". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Projeto
         name: t010
         widget: string
@@ -1360,11 +1376,12 @@ collections:
         name: t011
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t012
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 3". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Aprovação
         name: t013
         widget: string
@@ -1373,11 +1390,12 @@ collections:
         name: t014
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t015
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 4". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Orçamento
         name: t016
         widget: string
@@ -1386,11 +1404,12 @@ collections:
         name: t017
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t018
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 5". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Obra
         name: t019
         widget: string
@@ -1399,11 +1418,12 @@ collections:
         name: t020
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t021
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 6". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Chave
         name: t022
         widget: string
@@ -1412,11 +1432,12 @@ collections:
         name: t023
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
       - label: Foto da etapa
         name: t024
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 7". Clique no campo, escolha a imagem do computador e clique em Publicar.'
     - label: PÁGINA DA OBRA · Seção 5
       name: o_s5
       widget: object
@@ -1430,18 +1451,22 @@ collections:
         name: t002
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Canteiro". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Detalhe da obra
         name: t003
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Detalhe". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Equipe no canteiro
         name: t004
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Equipe no canteiro". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Material
         name: t005
         widget: string
         required: false
+        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Material". Clique no campo, escolha a imagem do computador e clique em Publicar.'
     - label: PÁGINA DA OBRA · Seção 6 · Quer uma obra acompanhada assim?
       name: o_s6
       widget: object
@@ -1467,12 +1492,12 @@ collections:
         name: t005
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: '[Bairro], [Cidade]. O terreno já é o ponto de partida.'
         name: t006
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: Ver no site →
         name: t007
         widget: string
@@ -1486,7 +1511,7 @@ collections:
         name: t001
         widget: string
         required: false
-        hint: Os [colchetes] são preenchidos em "Dados do site" (WhatsApp, e-mail etc.). Pode trocar o texto todo se preferir.
+        hint: O que está entre [colchetes] é preenchido sozinho com o que você escrever em "Dados do site". Se preferir, apague tudo e escreva o texto final aqui mesmo.
       - label: Grande Florianópolis · SC
         name: t002
         widget: string

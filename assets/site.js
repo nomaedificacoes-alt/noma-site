@@ -103,7 +103,23 @@ function nomaStart(cfg) {
     const fim = atual.slice(atual.trimEnd().length);
     el.textContent = ini + v.trim() + fim;
   });
-  const iniciar = (cfg, tx) => { cfg = cfg || {}; cfg.whatsapp = cfg.whatsapp || NOMA.whatsapp; cfg.obraEtapa = cfg.obraEtapa || NOMA.obraEtapa; carregaFotos(cfg); aplicaTextos(tx); nomaStart(cfg); };
+  // lista de responsáveis técnicos (faixa "Responsabilidade técnica")
+  const aplicaResp = (tx) => {
+    const lista = tx && tx.i_pessoas && tx.i_pessoas.responsaveis;
+    const box = document.querySelector('[data-resp]');
+    if (!box || !Array.isArray(lista) || !lista.length) return;
+    const modelo = box.firstElementChild; if (!modelo) return;
+    const itens = lista.filter((r) => r && String(r.nome || '').trim());
+    if (!itens.length) return;
+    box.textContent = '';
+    itens.forEach((r) => {
+      const el = modelo.cloneNode(false);
+      const crt = String(r.crt || '').trim();
+      el.textContent = String(r.nome).trim() + ' · CRT nº ' + (crt || '[ ]');
+      box.appendChild(el);
+    });
+  };
+  const iniciar = (cfg, tx) => { cfg = cfg || {}; cfg.whatsapp = cfg.whatsapp || NOMA.whatsapp; cfg.obraEtapa = cfg.obraEtapa || NOMA.obraEtapa; carregaFotos(cfg); aplicaTextos(tx); aplicaResp(tx); nomaStart(cfg); };
   const le = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
   Promise.all([le('data/site.json'), le('data/textos.json')]).then(([c, t]) => iniciar(c, t));
 })();
