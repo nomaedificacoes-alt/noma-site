@@ -1,13 +1,32 @@
 {
   "whatsapp": "",
-  "email": "",
+  "email": "noma.edificacoes@gmail.com",
   "horario": "",
   "bairro": "",
   "cidade": "",
   "cnpj": "",
   "ano": "",
-  "obra_nome": "",
-  "projeto_nome": "",
+  "obra_nome": "Noma Projetos",
+  "projeto_nome": "Noma Projetos",
   "obraEtapa": 3,
-  "fotos": {}
+  "fotos": {
+    "site_maria_julia": "",
+    "site_alan": "",
+    "site_isadora": "",
+    "site_principal_da_obra_01": "",
+    "site_do_terreno_ou_imagem_do_projeto": "",
+    "obra_principal_da_obra": "",
+    "obra_planta_ou_croqui_do_projeto": "",
+    "obra_da_etapa_01": "",
+    "obra_da_etapa_02": "",
+    "obra_da_etapa_03": "",
+    "obra_da_etapa_04": "",
+    "obra_da_etapa_05": "",
+    "obra_da_etapa_06": "",
+    "obra_da_etapa_07": "",
+    "obra_do_canteiro": "",
+    "obra_detalhe_da_obra": "",
+    "obra_equipe_no_canteiro": "",
+    "obra_material": ""
+  }
 }
