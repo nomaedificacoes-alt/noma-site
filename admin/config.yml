@@ -72,6 +72,12 @@ collections:
         value: 6
       - label: 7 · Chave
         value: 7
+    - label: Galeria da obra (várias fotos)
+      name: galeria_obra
+      widget: image
+      multiple: true
+      required: false
+      hint: Pode escolher várias fotos de uma vez. Depois clique em Salvar.
     - label: Fotos
       name: fotos
       widget: object
@@ -105,31 +111,31 @@ collections:
         name: obra_planta_ou_croqui_do_projeto
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 1
+      - label: Galeria da obra · foto antiga da etapa 1
         name: obra_da_etapa_01
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 2
+      - label: Galeria da obra · foto antiga da etapa 2
         name: obra_da_etapa_02
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 3
+      - label: Galeria da obra · foto antiga da etapa 3
         name: obra_da_etapa_03
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 4
+      - label: Galeria da obra · foto antiga da etapa 4
         name: obra_da_etapa_04
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 5
+      - label: Galeria da obra · foto antiga da etapa 5
         name: obra_da_etapa_05
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 6
+      - label: Galeria da obra · foto antiga da etapa 6
         name: obra_da_etapa_06
         widget: image
         required: false
-      - label: Página da obra · Foto da etapa 7
+      - label: Galeria da obra · foto antiga da etapa 7
         name: obra_da_etapa_07
         widget: image
         required: false
@@ -1336,8 +1342,8 @@ collections:
         name: t002
         widget: string
         required: false
-      - label: A cada fase concluída, uma foto e uma data. É o mesmo relatório que…
-        name: t003
+      - label: Texto de apoio das etapas
+        name: resumo
         widget: text
         required: false
       - label: Conversa
@@ -1349,11 +1355,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t006
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 1". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Visita
         name: t007
         widget: string
@@ -1363,11 +1364,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t009
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 2". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Projeto
         name: t010
         widget: string
@@ -1377,11 +1373,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t012
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 3". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Aprovação
         name: t013
         widget: string
@@ -1391,11 +1382,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t015
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 4". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Orçamento
         name: t016
         widget: string
@@ -1405,11 +1391,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t018
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 5". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Obra
         name: t019
         widget: string
@@ -1419,11 +1400,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t021
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 6". Clique no campo, escolha a imagem do computador e clique em Publicar.'
       - label: Chave
         name: t022
         widget: string
@@ -1433,11 +1409,6 @@ collections:
         widget: string
         required: false
         hint: 'Troque o [mês/ano] pela data aqui mesmo. Ex.: Mar/2026'
-      - label: Foto da etapa
-        name: t024
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Foto da etapa 7". Clique no campo, escolha a imagem do computador e clique em Publicar.'
     - label: PÁGINA DA OBRA · Seção 5
       name: o_s5
       widget: object
@@ -1447,26 +1418,6 @@ collections:
         name: t001
         widget: string
         required: false
-      - label: Foto do canteiro
-        name: t002
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Canteiro". Clique no campo, escolha a imagem do computador e clique em Publicar.'
-      - label: Detalhe da obra
-        name: t003
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Detalhe". Clique no campo, escolha a imagem do computador e clique em Publicar.'
-      - label: Equipe no canteiro
-        name: t004
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Equipe no canteiro". Clique no campo, escolha a imagem do computador e clique em Publicar.'
-      - label: Material
-        name: t005
-        widget: string
-        required: false
-        hint: 'Este campo é só a legenda (o texto que aparece no lugar da foto). A foto em si fica em: menu da esquerda → Site da Noma → 1. Dados do site → grupo Fotos → "Página da obra · Material". Clique no campo, escolha a imagem do computador e clique em Publicar.'
     - label: PÁGINA DA OBRA · Seção 6 · Quer uma obra acompanhada assim?
       name: o_s6
       widget: object

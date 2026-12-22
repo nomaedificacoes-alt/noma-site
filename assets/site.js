@@ -119,7 +119,27 @@ function nomaStart(cfg) {
       box.appendChild(el);
     });
   };
-  const iniciar = (cfg, tx) => { cfg = cfg || {}; cfg.whatsapp = cfg.whatsapp || NOMA.whatsapp; cfg.obraEtapa = cfg.obraEtapa || NOMA.obraEtapa; carregaFotos(cfg); aplicaTextos(tx); aplicaResp(tx); nomaStart(cfg); };
+  // galeria única da obra: lista do painel + fotos já enviadas nos campos antigos
+  const montaGaleria = (cfg) => {
+    const box = document.querySelector('[data-galeria]');
+    if (!box) return;
+    const f = cfg.fotos || {};
+    const antigas = ['obra-do-canteiro', 'obra-detalhe-da-obra', 'obra-equipe-no-canteiro', 'obra-material',
+      ...[1, 2, 3, 4, 5, 6, 7].map((i) => 'obra-da-etapa-0' + i)]
+      .map((n) => f[n.replace(/-/g, '_')] || 'img/' + n + '.jpg');
+    const novas = [].concat(cfg.galeria_obra || []).map((x) => (typeof x === 'string' ? x : x && (x.src || x.foto || x.image)));
+    const vazio = box.querySelector('[data-galeria-vazia]');
+    [...new Set([...antigas, ...novas].filter(Boolean))].forEach((src) => {
+      const img = document.createElement('img');
+      img.alt = 'Foto da obra';
+      img.style.cssText = 'display:block;width:100%;aspect-ratio:4/3;object-fit:cover';
+      img.onload = () => { if (vazio) vazio.hidden = true; };
+      img.onerror = () => img.remove();
+      img.src = src;
+      box.appendChild(img);
+    });
+  };
+  const iniciar = (cfg, tx) => { cfg = cfg || {}; cfg.whatsapp = cfg.whatsapp || NOMA.whatsapp; cfg.obraEtapa = cfg.obraEtapa || NOMA.obraEtapa; carregaFotos(cfg); montaGaleria(cfg); aplicaTextos(tx); aplicaResp(tx); nomaStart(cfg); };
   const le = (u) => fetch(u, { cache: 'no-cache' }).then((r) => r.json()).catch(() => ({}));
   Promise.all([le('data/site.json'), le('data/textos.json')]).then(([c, t]) => iniciar(c, t));
 })();
