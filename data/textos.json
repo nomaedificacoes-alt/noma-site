@@ -19,7 +19,7 @@
   },
   "i_inicio": {
     "t001": "Projetos e Edificações",
-    "t002": "Portfólio | 2026",
+    "t002": "Portfólio | 2027",
     "t003": "Da planta",
     "t004": "à chave",
     "t005": "Projeto, aprovação e obra com a mesma equipe. Uma empresa nova, feita por quem cresceu dentro do canteiro.",
@@ -51,9 +51,9 @@
     "t017": "Você fala com quem desenha e com quem constrói.",
     "t018": "Anos 2000",
     "t019": "As famílias começam na construção civil.",
-    "t020": "[ano]",
+    "t020": "2025",
     "t021": "Formação técnica em Edificações.",
-    "t022": "[ano]",
+    "t022": "2027",
     "t023": "Nasce a Noma Projetos e Edificações.",
     "t024": "Jul 2027",
     "t025": "Entrega prevista da primeira obra."
@@ -93,10 +93,10 @@
       },
       {
         "nome": "Isadora de Paula Crepaldi",
-        "crt": ""
+        "crt": "12645890938"
       }
     ],
-    "t026": "CNPJ [número]"
+    "t026": "CNPJ 70.756.055/0001-01"
   },
   "i_servicos": {
     "t001": "Serviços",
@@ -144,23 +144,23 @@
     "t005": "01 em andamento · 01 em breve",
     "t006": "Foto principal da obra 01",
     "t007": "OBRA 01 · EM ANDAMENTO",
-    "t008": "[Bairro], [Cidade] — SC",
+    "t008": "Areias do Meio, Governador Celso Ramos — SC",
     "t009": "[Nome da obra]",
-    "t010": "[Descrição curta: o tipo de casa, para quem é e o que ela tem de especial.]",
+    "t010": "Casa térrea unifamiliar, com projeto funcional, construção sólida e acabamentos de qualidade.",
     "t011": "Etapa atual",
-    "t012": "[Etapa, ex.: estrutura]",
+    "t012": "Acabamento",
     "t013": "Entrega prevista",
     "t014": "Julho de 2027",
     "t015": "Área",
-    "t016": "[ ] m²",
+    "t016": "132,33 m²",
     "t017": "Terreno",
-    "t018": "[ ] m²",
+    "t018": "366,63 m²",
     "t019": "Pavimentos",
     "t020": "Acompanhar esta obra →",
     "t021": "Obra 02 · Em breve",
-    "t022": "[Bairro], [Cidade] — SC",
+    "t022": "Areias do Meio, Governador Celso Ramos — SC",
     "t023": "[Nome do projeto]",
-    "t024": "O terreno já é nosso ponto de partida. [Descrição curta do que vai ser construído.]",
+    "t024": "O terreno já é nosso ponto de partida. Nele, vamos construir uma casa de alto padrão, com arquitetura autoral, ambientes amplos e acabamentos de excelência, pensada para viver bem em cada detalhe.",
     "t025": "Terreno",
     "t026": "[ ] m²",
     "t027": "Casa",
