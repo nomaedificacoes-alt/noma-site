@@ -1270,6 +1270,11 @@ collections:
         name: t009
         widget: string
         required: false
+      - label: Número de pavimentos
+        name: pavimentos
+        widget: string
+        required: false
+        hint: 'Ex.: 2'
       - label: Serviço
         name: t010
         widget: string
